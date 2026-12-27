@@ -19,12 +19,12 @@
 
 #### Layer 0
 
-| LCol 1    | LCol 2 | LCol 3 | LCol 4   | LCol 5 | LCol 6    | RCol 1  | RCol 2 | RCol 3    | RCol 4  | RCol 5   | RCol 6    |
-| --------- | ------ | ------ | -------- | ------ | --------- | ------- | ------ | --------- | ------- | -------- | --------- |
-| &kp TAB   | &kp Q  | &kp W  | &kp E    | &kp R  | &kp T     | &kp Y   | &kp U  | &kp I     | &kp O   | &kp P    | &kp BSPC  |
-| &kp LCTRL | &kp A  | &kp S  | &kp D    | &kp F  | &kp G     | &kp H   | &kp J  | &kp K     | &kp L   | &kp SEMI | &kp SQT   |
-| &kp LSHFT | &kp Z  | &kp X  | &kp C    | &kp V  | &kp B     | &kp N   | &kp M  | &kp COMMA | &kp DOT | &kp FSLH | &kp RSHFT |
-| —         | —      | —      | &kp LGUI | &mo 1  | &kp SPACE | &kp RET | &mo 2  | &kp RALT  | —       | —        | —         |
+| LCol 1    | LCol 2    | LCol 3 | LCol 4   | LCol 5 | LCol 6    | RCol 1  | RCol 2 | RCol 3    | RCol 4  | RCol 5   | RCol 6    |
+| --------- | --------- | ------ | -------- | ------ | --------- | ------- | ------ | --------- | ------- | -------- | --------- |
+| &kp TAB   | &kp Q     | &kp W  | &kp E    | &kp R  | &kp T     | &kp Y   | &kp U  | &kp I     | &kp O   | &kp P    | &kp BSPC  |
+| &kp LCTRL | &mt F14 A | &kp S  | &kp D    | &kp F  | &kp G     | &kp H   | &kp J  | &kp K     | &kp L   | &kp SEMI | &kp SQT   |
+| &kp LSHFT | &kp Z     | &kp X  | &kp C    | &kp V  | &kp B     | &kp N   | &kp M  | &kp COMMA | &kp DOT | &kp FSLH | &kp RSHFT |
+| —         | —         | —      | &kp LGUI | &mo 1  | &kp SPACE | &kp RET | &mo 2  | &kp RALT  | —       | —        | —         |
 
 <!--endlayer0-->
 
@@ -38,15 +38,6 @@
 | —             | —        | —        | &kp LGUI | &trans    | &kp SPACE | &kp RET   | &mo 3  | &kp RALT | —      | —            | —         |
 
 <!--endlayer1-->
-
-##### prior
-
-LCol 1|LCol 2|LCol 3|LCol 4|LCol 5|LCol 6|RCol 1|RCol 2|RCol 3|RCol 4|RCol 5|RCol 6
-&kp LGUI(GRAVE)|&kp N1|&kp N2|&kp N3|&kp N4|&kp N5|&kp N6|&kp N7|&kp N8|&kp N9|&kp N0|&kp BSPC
-&kp LCTRL|&kp LEFT|&kp DOWN|&kp UP|&kp RIGHT|&kp PG_UP|&kp MINUS|&kp N4|&kp N5|&kp N6|&kp ASTERISK|&kp EQUAL
-&kp LSHFT|&trans|&trans|&kp HOME|&kp END|&kp PG_DN|&kp PLUS|&kp N1|&kp N2|&kp N3|&kp SLASH|&kp BSLH
-—|—|—|&kp LGUI|&trans|&kp SPACE|&kp RET|&mo 3|&kp RALT|—|—|—
-
 
 #### Layer 2: symbols
 
@@ -147,17 +138,17 @@ cog.outl("```")
 
 <!--cog1start-->
 ```c {filename=config/corne.keymap}
-// | LCol 1    | LCol 2 | LCol 3 | LCol 4   | LCol 5 | LCol 6    | RCol 1  | RCol 2 | RCol 3    | RCol 4  | RCol 5   | RCol 6    |
-// | --------- | ------ | ------ | -------- | ------ | --------- | ------- | ------ | --------- | ------- | -------- | --------- |
-// | &kp TAB   | &kp Q  | &kp W  | &kp E    | &kp R  | &kp T     | &kp Y   | &kp U  | &kp I     | &kp O   | &kp P    | &kp BSPC  |
-// | &kp LCTRL | &kp A  | &kp S  | &kp D    | &kp F  | &kp G     | &kp H   | &kp J  | &kp K     | &kp L   | &kp SEMI | &kp SQT   |
-// | &kp LSHFT | &kp Z  | &kp X  | &kp C    | &kp V  | &kp B     | &kp N   | &kp M  | &kp COMMA | &kp DOT | &kp FSLH | &kp RSHFT |
-// | —         | —      | —      | &kp LGUI | &mo 1  | &kp SPACE | &kp RET | &mo 2  | &kp RALT  | —       | —        | —         |
+// | LCol 1    | LCol 2    | LCol 3 | LCol 4   | LCol 5 | LCol 6    | RCol 1  | RCol 2 | RCol 3    | RCol 4  | RCol 5   | RCol 6    |
+// | --------- | --------- | ------ | -------- | ------ | --------- | ------- | ------ | --------- | ------- | -------- | --------- |
+// | &kp TAB   | &kp Q     | &kp W  | &kp E    | &kp R  | &kp T     | &kp Y   | &kp U  | &kp I     | &kp O   | &kp P    | &kp BSPC  |
+// | &kp LCTRL | &mt F14 A | &kp S  | &kp D    | &kp F  | &kp G     | &kp H   | &kp J  | &kp K     | &kp L   | &kp SEMI | &kp SQT   |
+// | &kp LSHFT | &kp Z     | &kp X  | &kp C    | &kp V  | &kp B     | &kp N   | &kp M  | &kp COMMA | &kp DOT | &kp FSLH | &kp RSHFT |
+// | —         | —         | —      | &kp LGUI | &mo 1  | &kp SPACE | &kp RET | &mo 2  | &kp RALT  | —       | —        | —         |
 
 default_layer {
 bindings = <
 &kp TAB   &kp Q     &kp W     &kp E     &kp R     &kp T          &kp Y     &kp U     &kp I     &kp O     &kp P     &kp BSPC  
-&kp LCTRL &kp A     &kp S     &kp D     &kp F     &kp G          &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT   
+&kp LCTRL &mt F14 A &kp S     &kp D     &kp F     &kp G          &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT   
 &kp LSHFT &kp Z     &kp X     &kp C     &kp V     &kp B          &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT 
       &kp LGUI  &mo 1     &kp SPACE                                    &kp RET   &mo 2     &kp RALT        
 >;
