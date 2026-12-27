@@ -19,12 +19,12 @@
 
 #### Layer 0
 
-| LCol 1        | LCol 2    | LCol 3  | LCol 4   | LCol 5     | LCol 6     | RCol 1     | RCol 2     | RCol 3    | RCol 4  | RCol 5       | RCol 6        |
-| ------------- | --------- | ------- | -------- | ---------- | ---------- | ---------- | ---------- | --------- | ------- | ------------ | ------------- |
-| &kp TAB       | &kp Q     | &kp W   | &kp E    | &kp R      | &kp T      | &kp Y      | &kp U      | &kp I     | &kp O   | &kp P        | &kp BSPC      |
-| &mt LCTRL ESC | &mt F14 A | &lt 2 S | &lt 4 D  | &mt LGUI F | &mt LALT G | &mt RALT H | &mt RGUI J | &lt 4 K   | &lt 2 L | &mt F13 SEMI | &mt RCTRL SQT |
-| &kp LSHFT     | &kp Z     | &kp X   | &kp C    | &kp V      | &kp B      | &kp N      | &kp M      | &kp COMMA | &kp DOT | &kp FSLH     | &kp RSHFT     |
-| —             | —         | —       | &kp LGUI | &mo 1      | &kp SPACE  | &kp RET    | &mo 2      | &kp RALT  | —       | —            | —             |
+| LCol 1        | LCol 2    | LCol 3  | LCol 4   | LCol 5      | LCol 6          | RCol 1        | RCol 2      | RCol 3    | RCol 4  | RCol 5       | RCol 6        |
+| ------------- | --------- | ------- | -------- | ----------- | --------------- | ------------- | ----------- | --------- | ------- | ------------ | ------------- |
+| &kp TAB       | &kp Q     | &kp W   | &kp E    | &kp R       | &kp T           | &kp Y         | &kp U       | &kp I     | &kp O   | &kp P        | &kp BSPC      |
+| &mt LCTRL ESC | &mt F14 A | &lt 2 S | &lt 4 D  | &mt LGUI F  | &mt LALT G      | &mt RALT H    | &mt RGUI J  | &lt 4 K   | &lt 2 L | &mt F13 SEMI | &mt RCTRL SQT |
+| &kp LSHFT     | &kp Z     | &kp X   | &kp C    | &kp V       | &kp B           | &kp N         | &kp M       | &kp COMMA | &kp DOT | &kp FSLH     | &kp RSHFT     |
+| —             | —         | —       | &kp LGUI | &lt 1 COLON | &mt LSHFT SPACE | &mt LSHFT RET | &lt 2 LC(A) | &kp RALT  | —       | —            | —             |
 
 <!--endlayer0-->
 
@@ -148,19 +148,19 @@ cog.outl("```")
 
 <!--cog1start-->
 ```c {filename=config/corne.keymap}
-// | LCol 1        | LCol 2    | LCol 3  | LCol 4   | LCol 5     | LCol 6     | RCol 1     | RCol 2     | RCol 3    | RCol 4  | RCol 5       | RCol 6        |
-// | ------------- | --------- | ------- | -------- | ---------- | ---------- | ---------- | ---------- | --------- | ------- | ------------ | ------------- |
-// | &kp TAB       | &kp Q     | &kp W   | &kp E    | &kp R      | &kp T      | &kp Y      | &kp U      | &kp I     | &kp O   | &kp P        | &kp BSPC      |
-// | &mt LCTRL ESC | &mt F14 A | &lt 2 S | &lt 4 D  | &mt LGUI F | &mt LALT G | &mt RALT H | &mt RGUI J | &lt 4 K   | &lt 2 L | &mt F13 SEMI | &mt RCTRL SQT |
-// | &kp LSHFT     | &kp Z     | &kp X   | &kp C    | &kp V      | &kp B      | &kp N      | &kp M      | &kp COMMA | &kp DOT | &kp FSLH     | &kp RSHFT     |
-// | —             | —         | —       | &kp LGUI | &mo 1      | &kp SPACE  | &kp RET    | &mo 2      | &kp RALT  | —       | —            | —             |
+// | LCol 1        | LCol 2    | LCol 3  | LCol 4   | LCol 5      | LCol 6          | RCol 1        | RCol 2      | RCol 3    | RCol 4  | RCol 5       | RCol 6        |
+// | ------------- | --------- | ------- | -------- | ----------- | --------------- | ------------- | ----------- | --------- | ------- | ------------ | ------------- |
+// | &kp TAB       | &kp Q     | &kp W   | &kp E    | &kp R       | &kp T           | &kp Y         | &kp U       | &kp I     | &kp O   | &kp P        | &kp BSPC      |
+// | &mt LCTRL ESC | &mt F14 A | &lt 2 S | &lt 4 D  | &mt LGUI F  | &mt LALT G      | &mt RALT H    | &mt RGUI J  | &lt 4 K   | &lt 2 L | &mt F13 SEMI | &mt RCTRL SQT |
+// | &kp LSHFT     | &kp Z     | &kp X   | &kp C    | &kp V       | &kp B           | &kp N         | &kp M       | &kp COMMA | &kp DOT | &kp FSLH     | &kp RSHFT     |
+// | —             | —         | —       | &kp LGUI | &lt 1 COLON | &mt LSHFT SPACE | &mt LSHFT RET | &lt 2 LC(A) | &kp RALT  | —       | —            | —             |
 
 default_layer {
 bindings = <
-&kp TAB       &kp Q         &kp W         &kp E         &kp R         &kp T              &kp Y         &kp U         &kp I         &kp O         &kp P         &kp BSPC      
-&mt LCTRL ESC &mt F14 A     &lt 2 S       &lt 4 D       &mt LGUI F    &mt LALT G         &mt RALT H    &mt RGUI J    &lt 4 K       &lt 2 L       &mt F13 SEMI  &mt RCTRL SQT 
-&kp LSHFT     &kp Z         &kp X         &kp C         &kp V         &kp B              &kp N         &kp M         &kp COMMA     &kp DOT       &kp FSLH      &kp RSHFT     
-      &kp LGUI      &mo 1         &kp SPACE                                                    &kp RET       &mo 2         &kp RALT            
+&kp TAB         &kp Q           &kp W           &kp E           &kp R           &kp T                &kp Y           &kp U           &kp I           &kp O           &kp P           &kp BSPC        
+&mt LCTRL ESC   &mt F14 A       &lt 2 S         &lt 4 D         &mt LGUI F      &mt LALT G           &mt RALT H      &mt RGUI J      &lt 4 K         &lt 2 L         &mt F13 SEMI    &mt RCTRL SQT   
+&kp LSHFT       &kp Z           &kp X           &kp C           &kp V           &kp B                &kp N           &kp M           &kp COMMA       &kp DOT         &kp FSLH        &kp RSHFT       
+      &kp LGUI        &lt 1 COLON     &mt LSHFT SPACE                                                      &mt LSHFT RET   &lt 2 LC(A)     &kp RALT              
 >;
 };
 
