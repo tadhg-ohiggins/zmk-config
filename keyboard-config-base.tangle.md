@@ -30,23 +30,22 @@
 
 #### Layer 1: basic numeric
 
-| LCol 1 | LCol 2 | LCol 3 | LCol 4 | LCol 5 | LCol 6 | RCol 1 | RCol 2 | RCol 3 | RCol 4 | RCol 5 | RCol 6 |
-| ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
-| &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans |
-| &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans |
-| &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans |
-| —      | —      | —      | &trans | &trans | &trans | &trans | &trans | &trans | —      | —      | —      |
+| LCol 1          | LCol 2 | LCol 3 | LCol 4 | LCol 5 | LCol 6 | RCol 1 | RCol 2 | RCol 3 | RCol 4 | RCol 5 | RCol 6   |
+| --------------- | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | -------- |
+| &kp LGUI(GRAVE) | &kp N1 | &kp N2 | &kp N3 | &kp N4 | &kp N5 | &kp N6 | &kp N7 | &kp N8 | &kp N9 | &kp N0 | &kp BSPC |
+| &trans          | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans   |
+| &trans          | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans   |
+| —               | —      | —      | &trans | &trans | &trans | &trans | &trans | &trans | —      | —      | —        |
 
 <!--endlayer1-->
 
 ##### prior
 
-| LCol 1          | LCol 2    | LCol 3   | LCol 4   | LCol 5    | LCol 6    | RCol 1    | RCol 2 | RCol 3   | RCol 4 | RCol 5       | RCol 6    |
-| --------------- | --------- | -------- | -------- | --------- | --------- | --------- | ------ | -------- | ------ | ------------ | --------- |
-| &kp LGUI(GRAVE) | &kp N1    | &kp N2   | &kp N3   | &kp N4    | &kp N5    | &kp N6    | &kp N7 | &kp N8   | &kp N9 | &kp N0       | &kp BSPC  |
-| &kp LCTRL       | &kp LEFT  | &kp DOWN | &kp UP   | &kp RIGHT | &kp PG_UP | &kp MINUS | &kp N4 | &kp N5   | &kp N6 | &kp ASTERISK | &kp EQUAL |
-| &kp LSHFT       | &trans    | &trans   | &kp HOME | &kp END   | &kp PG_DN | &kp PLUS  | &kp N1 | &kp N2   | &kp N3 | &kp SLASH    | &kp BLSH  |
-| —               | —         | —        | &kp LGUI | &trans    | &kp SPACE | &kp RET   | &mo 3  | &kp RALT | —      | —            | —         |
+LCol 1|LCol 2|LCol 3|LCol 4|LCol 5|LCol 6|RCol 1|RCol 2|RCol 3|RCol 4|RCol 5|RCol 6
+&kp LGUI(GRAVE)|&kp N1|&kp N2|&kp N3|&kp N4|&kp N5|&kp N6|&kp N7|&kp N8|&kp N9|&kp N0|&kp BSPC
+&kp LCTRL|&kp LEFT|&kp DOWN|&kp UP|&kp RIGHT|&kp PG_UP|&kp MINUS|&kp N4|&kp N5|&kp N6|&kp ASTERISK|&kp EQUAL
+&kp LSHFT|&trans|&trans|&kp HOME|&kp END|&kp PG_DN|&kp PLUS|&kp N1|&kp N2|&kp N3|&kp SLASH|&kp BLSH
+—|—|—|&kp LGUI|&trans|&kp SPACE|&kp RET|&mo 3|&kp RALT|—|—|—
 
 
 #### Layer 2: symbols
@@ -164,19 +163,19 @@ bindings = <
 >;
 };
 
-// | LCol 1 | LCol 2 | LCol 3 | LCol 4 | LCol 5 | LCol 6 | RCol 1 | RCol 2 | RCol 3 | RCol 4 | RCol 5 | RCol 6 |
-// | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
-// | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans |
-// | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans |
-// | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans |
-// | —      | —      | —      | &trans | &trans | &trans | &trans | &trans | &trans | —      | —      | —      |
+// | LCol 1          | LCol 2 | LCol 3 | LCol 4 | LCol 5 | LCol 6 | RCol 1 | RCol 2 | RCol 3 | RCol 4 | RCol 5 | RCol 6   |
+// | --------------- | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | -------- |
+// | &kp LGUI(GRAVE) | &kp N1 | &kp N2 | &kp N3 | &kp N4 | &kp N5 | &kp N6 | &kp N7 | &kp N8 | &kp N9 | &kp N0 | &kp BSPC |
+// | &trans          | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans   |
+// | &trans          | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans | &trans   |
+// | —               | —      | —      | &trans | &trans | &trans | &trans | &trans | &trans | —      | —      | —        |
 
 basic_numeric_layer_1 {
 bindings = <
-&trans &trans &trans &trans &trans &trans      &trans &trans &trans &trans &trans &trans 
-&trans &trans &trans &trans &trans &trans      &trans &trans &trans &trans &trans &trans 
-&trans &trans &trans &trans &trans &trans      &trans &trans &trans &trans &trans &trans 
-      &trans &trans &trans                           &trans &trans &trans       
+&kp LGUI(GRAVE) &kp N1          &kp N2          &kp N3          &kp N4          &kp N5               &kp N6          &kp N7          &kp N8          &kp N9          &kp N0          &kp BSPC        
+&trans          &trans          &trans          &trans          &trans          &trans               &trans          &trans          &trans          &trans          &trans          &trans          
+&trans          &trans          &trans          &trans          &trans          &trans               &trans          &trans          &trans          &trans          &trans          &trans          
+      &trans          &trans          &trans                                                               &trans          &trans          &trans                
 >;
 };
 
