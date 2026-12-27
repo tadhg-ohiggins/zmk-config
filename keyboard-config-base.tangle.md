@@ -17,6 +17,109 @@
 
 ### ZMK keymap
 
+#### Layer 0
+
+| LCol 1    | LCol 2 | LCol 3 | LCol 4   | LCol 5 | LCol 6    | RCol 1  | RCol 2 | RCol 3    | RCol 4  | RCol 5   | RCol 6    |
+| --------- | ------ | ------ | -------- | ------ | --------- | ------- | ------ | --------- | ------- | -------- | --------- |
+| &kp TAB   | &kp Q  | &kp W  | &kp E    | &kp R  | &kp T     | &kp Y   | &kp U  | &kp I     | &kp O   | &kp P    | &kp BSPC  |
+| &kp LCTRL | &kp A  | &kp S  | &kp D    | &kp F  | &kp G     | &kp H   | &kp J  | &kp K     | &kp L   | &kp SEMI | &kp SQT   |
+| &kp LSHFT | &kp Z  | &kp X  | &kp C    | &kp V  | &kp B     | &kp N   | &kp M  | &kp COMMA | &kp DOT | &kp FSLH | &kp RSHFT |
+| —         | —      | —      | &kp LGUI | &mo 1  | &kp SPACE | &kp RET | &mo 2  | &kp RALT  | —       | —        | —         |
+
+<!--endlayer0-->
+
+#### Layer 1: basic numeric
+
+| LCol 1          | LCol 2    | LCol 3   | LCol 4   | LCol 5    | LCol 6    | RCol 1    | RCol 2 | RCol 3   | RCol 4 | RCol 5       | RCol 6    |
+| --------------- | --------- | -------- | -------- | --------- | --------- | --------- | ------ | -------- | ------ | ------------ | --------- |
+| &kp LGUI(GRAVE) | &kp N1    | &kp N2   | &kp N3   | &kp N4    | &kp N5    | &kp N6    | &kp N7 | &kp N8   | &kp N9 | &kp N0       | &kp BSPC  |
+| &kp LCTRL       | &kp LEFT  | &kp DOWN | &kp UP   | &kp RIGHT | &kp PG_UP | &kp MINUS | &kp N4 | &kp N5   | &kp N6 | &kp ASTERISK | &kp EQUAL |
+| &kp LSHFT       | &trans    | &trans   | &kp HOME | &kp END   | &kp PG_DN | &kp PLUS  | &kp N1 | &kp N2   | &kp N3 | &kp SLASH    | &kp BLSH  |
+| —               | —         | —        | &kp LGUI | &trans    | &kp SPACE | &kp RET   | &mo 3  | &kp RALT | —      | —            | —         |
+
+<!--endlayer1-->
+
+#### Layer 2: symbols
+
+| LCol 1    | LCol 2       | LCol 3           | LCol 4   | LCol 5   | LCol 6     | RCol 1    | RCol 2    | RCol 3       | RCol 4        | RCol 5            | RCol 6   |
+| --------- | ------------ | ---------------- | -------- | -------- | ---------- | --------- | --------- | ------------ | ------------- | ----------------- | -------- |
+| &kp TAB   | &kp EXCL     | &kp AT           | &kp HASH | &kp DLLR | &kp PRCNT  | &kp CARET | &kp AMPS  | &kp STAR     | &kp PLUS      | &kp TILDE         | &kp DEL  |
+| &kp LCTRL | &kp LA(LBKT) | &kp LS(LA(LBKT)) | &kp LPAR | &kp RPAR | &kp GRAVE  | &kp MINUS | &kp UNDER | &kp EQUAL    | &kp LA(MINUS) | &kp LS(LA(MINUS)) | &kp SQT  |
+| &kp LSHFT | &kp LBKT     | &kp RBKT         | &kp LBRC | &kp RBRC | &kp LA(N8) | &kp BLSH  | &kp PIPE  | &kp LA(SEMI) | &kp LA(BLSH)  | &kp LS(LA(BLSH))  | &kp BLSH |
+| —         | —            | —                | &kp LGUI | &trans   | &kp SPACE  | &kp RET   | &mo 3     | &kp RALT     | —             | —                 | —        |
+
+<!--endlayer2-->
+
+#### Layer 3: control
+
+| LCol 1      | LCol 2 | LCol 3 | LCol 4 | LCol 5 | LCol 6 | RCol 1 | RCol 2 | RCol 3 | RCol 4 | RCol 5 | RCol 6     |
+| ----------- | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ---------- |
+| &bootloader | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &sys_reset |
+| &none       | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none      |
+| &none       | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none      |
+| —           | —      | —      | &trans | &trans | &trans | &trans | &trans | &trans | —      | —      | —          |
+
+<!--endlayer3-->
+
+#### Layer 2
+
+```python {cognum=1}
+from tadhg_stdutils import Piper as P, lconcat, lmap, splitgetfirst, splitgetlast, load_text, mdtabletodictfromfile
+from sharper_quill import tablemaker
+
+def build_layer(header, ending, label):
+    mdtableraw = P(SOURCEFILE) | (
+        load_text,
+        splitgetfirst(sep=f"\n\n{ending}\n"),
+        splitgetlast(sep=f"\n\n{header}\n\n"),
+    )
+    entries = mdtabletodictfromfile(SOURCEFILE, header)
+    maxlen = max(lconcat([lmap(len, list(row.values())) for row in entries]))
+    outputter = lambda s: " " if s == "—" else s.ljust(maxlen)
+    for line in mdtableraw.splitlines():
+        cog.outl(f"// {line}")
+    cog.outl("")
+    cog.outl(f"{label} {{")
+    cog.outl("bindings = <")
+    for i, row in enumerate(entries):
+        sofar = ""
+        for col, val in row.items():
+            cell = outputter(val)
+            sofar = f"{sofar}{cell}"
+            cog.out(outputter(val))
+
+            if col == "LCol 6":
+                cog.out("     ")
+                if i == 3:
+                    cog.out(" " * len(sofar))
+            cog.out(" ")
+        cog.out("\n")
+
+    cog.outl(">;")
+    cog.outl("};")
+    cog.outl("")
+
+
+# mdtableraw = P(SOURCEFILE) | (
+#     load_text,
+#     splitgetfirst(sep="\n\n```python {cognum=1}\n"),
+#     splitgetlast(sep="\n\n#### Layer 0\n\n"),
+# )
+# entries = mdtabletodictfromfile(SOURCEFILE, "#### Layer 0")
+# maxlen = max(lconcat([lmap(len, list(row.values())) for row in entries]))
+# outputter = lambda s: " " if s == "—" else s.ljust(maxlen)
+
+cog.outl("```c {filename=config/corne.keymap}")
+build_layer("#### Layer 0", "<!--endlayer0-->", "default_layer")
+build_layer("#### Layer 1: basic numeric", "<!--endlayer1-->", "basic_numeric_layer_1")
+build_layer("#### Layer 2: symbols", "<!--endlayer2-->", "symbol_layer_2")
+build_layer("#### Layer 3: control", "<!--endlayer3-->", "control_layer_3")
+cog.outl("```")
+```
+
+
+#### ZMK output
+
 ```c {filename=config/corne.keymap}
 /*
  * Copyright (c) 2020 The ZMK Contributors
@@ -31,7 +134,76 @@
 / {
         keymap {
                 compatible = "zmk,keymap";
+```
 
+<!--cog1start-->
+```c {filename=config/corne.keymap}
+// | LCol 1    | LCol 2 | LCol 3 | LCol 4   | LCol 5 | LCol 6    | RCol 1  | RCol 2 | RCol 3    | RCol 4  | RCol 5   | RCol 6    |
+// | --------- | ------ | ------ | -------- | ------ | --------- | ------- | ------ | --------- | ------- | -------- | --------- |
+// | &kp TAB   | &kp Q  | &kp W  | &kp E    | &kp R  | &kp T     | &kp Y   | &kp U  | &kp I     | &kp O   | &kp P    | &kp BSPC  |
+// | &kp LCTRL | &kp A  | &kp S  | &kp D    | &kp F  | &kp G     | &kp H   | &kp J  | &kp K     | &kp L   | &kp SEMI | &kp SQT   |
+// | &kp LSHFT | &kp Z  | &kp X  | &kp C    | &kp V  | &kp B     | &kp N   | &kp M  | &kp COMMA | &kp DOT | &kp FSLH | &kp RSHFT |
+// | —         | —      | —      | &kp LGUI | &mo 1  | &kp SPACE | &kp RET | &mo 2  | &kp RALT  | —       | —        | —         |
+
+default_layer {
+bindings = <
+&kp TAB   &kp Q     &kp W     &kp E     &kp R     &kp T          &kp Y     &kp U     &kp I     &kp O     &kp P     &kp BSPC  
+&kp LCTRL &kp A     &kp S     &kp D     &kp F     &kp G          &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT   
+&kp LSHFT &kp Z     &kp X     &kp C     &kp V     &kp B          &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT 
+      &kp LGUI  &mo 1     &kp SPACE                                    &kp RET   &mo 2     &kp RALT        
+>;
+};
+
+// | LCol 1          | LCol 2    | LCol 3   | LCol 4   | LCol 5    | LCol 6    | RCol 1    | RCol 2 | RCol 3   | RCol 4 | RCol 5       | RCol 6    |
+// | --------------- | --------- | -------- | -------- | --------- | --------- | --------- | ------ | -------- | ------ | ------------ | --------- |
+// | &kp LGUI(GRAVE) | &kp N1    | &kp N2   | &kp N3   | &kp N4    | &kp N5    | &kp N6    | &kp N7 | &kp N8   | &kp N9 | &kp N0       | &kp BSPC  |
+// | &kp LCTRL       | &kp LEFT  | &kp DOWN | &kp UP   | &kp RIGHT | &kp PG_UP | &kp MINUS | &kp N4 | &kp N5   | &kp N6 | &kp ASTERISK | &kp EQUAL |
+// | &kp LSHFT       | &trans    | &trans   | &kp HOME | &kp END   | &kp PG_DN | &kp PLUS  | &kp N1 | &kp N2   | &kp N3 | &kp SLASH    | &kp BLSH  |
+// | —               | —         | —        | &kp LGUI | &trans    | &kp SPACE | &kp RET   | &mo 3  | &kp RALT | —      | —            | —         |
+
+basic_numeric_layer_1 {
+bindings = <
+&kp LGUI(GRAVE) &kp N1          &kp N2          &kp N3          &kp N4          &kp N5               &kp N6          &kp N7          &kp N8          &kp N9          &kp N0          &kp BSPC        
+&kp LCTRL       &kp LEFT        &kp DOWN        &kp UP          &kp RIGHT       &kp PG_UP            &kp MINUS       &kp N4          &kp N5          &kp N6          &kp ASTERISK    &kp EQUAL       
+&kp LSHFT       &trans          &trans          &kp HOME        &kp END         &kp PG_DN            &kp PLUS        &kp N1          &kp N2          &kp N3          &kp SLASH       &kp BLSH        
+      &kp LGUI        &trans          &kp SPACE                                                            &kp RET         &mo 3           &kp RALT              
+>;
+};
+
+// | LCol 1    | LCol 2       | LCol 3           | LCol 4   | LCol 5   | LCol 6     | RCol 1    | RCol 2    | RCol 3       | RCol 4        | RCol 5            | RCol 6   |
+// | --------- | ------------ | ---------------- | -------- | -------- | ---------- | --------- | --------- | ------------ | ------------- | ----------------- | -------- |
+// | &kp TAB   | &kp EXCL     | &kp AT           | &kp HASH | &kp DLLR | &kp PRCNT  | &kp CARET | &kp AMPS  | &kp STAR     | &kp PLUS      | &kp TILDE         | &kp DEL  |
+// | &kp LCTRL | &kp LA(LBKT) | &kp LS(LA(LBKT)) | &kp LPAR | &kp RPAR | &kp GRAVE  | &kp MINUS | &kp UNDER | &kp EQUAL    | &kp LA(MINUS) | &kp LS(LA(MINUS)) | &kp SQT  |
+// | &kp LSHFT | &kp LBKT     | &kp RBKT         | &kp LBRC | &kp RBRC | &kp LA(N8) | &kp BLSH  | &kp PIPE  | &kp LA(SEMI) | &kp LA(BLSH)  | &kp LS(LA(BLSH))  | &kp BLSH |
+// | —         | —            | —                | &kp LGUI | &trans   | &kp SPACE  | &kp RET   | &mo 3     | &kp RALT     | —             | —                 | —        |
+
+symbol_layer_2 {
+bindings = <
+&kp TAB           &kp EXCL          &kp AT            &kp HASH          &kp DLLR          &kp PRCNT              &kp CARET         &kp AMPS          &kp STAR          &kp PLUS          &kp TILDE         &kp DEL           
+&kp LCTRL         &kp LA(LBKT)      &kp LS(LA(LBKT))  &kp LPAR          &kp RPAR          &kp GRAVE              &kp MINUS         &kp UNDER         &kp EQUAL         &kp LA(MINUS)     &kp LS(LA(MINUS)) &kp SQT           
+&kp LSHFT         &kp LBKT          &kp RBKT          &kp LBRC          &kp RBRC          &kp LA(N8)             &kp BLSH          &kp PIPE          &kp LA(SEMI)      &kp LA(BLSH)      &kp LS(LA(BLSH))  &kp BLSH          
+      &kp LGUI          &trans            &kp SPACE                                                                    &kp RET           &mo 3             &kp RALT                
+>;
+};
+
+// | LCol 1      | LCol 2 | LCol 3 | LCol 4 | LCol 5 | LCol 6 | RCol 1 | RCol 2 | RCol 3 | RCol 4 | RCol 5 | RCol 6     |
+// | ----------- | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ---------- |
+// | &bootloader | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &sys_reset |
+// | &none       | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none      |
+// | &none       | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none      |
+// | —           | —      | —      | &trans | &trans | &trans | &trans | &trans | &trans | —      | —      | —          |
+
+control_layer_3 {
+bindings = <
+&bootloader &none       &none       &none       &none       &none            &none       &none       &none       &none       &none       &sys_reset  
+&none       &none       &none       &none       &none       &none            &none       &none       &none       &none       &none       &none       
+&none       &none       &none       &none       &none       &none            &none       &none       &none       &none       &none       &none       
+      &trans      &trans      &trans                                               &trans      &trans      &trans            
+>;
+};
+
+```
+<!--cog1end-->
                 default_layer {
 // -----------------------------------------------------------------------------------------
 // |  TAB |  Q  |  W  |  E  |  R  |  T  |   |  Y  |  U   |  I  |  O  |  P  | BKSP  |
@@ -58,7 +230,6 @@
                                     &kp LGUI     &trans       &kp SPACE      &kp RET  &trans   &kp RALT
                         >;
                 };
-
                 raise_layer {
 // -----------------------------------------------------------------------------------------
 // |  TAB |  !  |  @  |  #  |  $  |  %  |   |  ^  |  &  |  *  |  (  |  )  | BKSP |
@@ -72,6 +243,8 @@
                              &kp LGUI &trans   &kp SPACE   &kp RET   &trans    &kp RALT
                         >;
                 };
+
+```c {filename=config/corne.keymap}
         };
 };
 ```
