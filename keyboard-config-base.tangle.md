@@ -19,12 +19,12 @@
 
 #### Layer 0
 
-| LCol 1    | LCol 2    | LCol 3 | LCol 4   | LCol 5 | LCol 6    | RCol 1  | RCol 2 | RCol 3    | RCol 4  | RCol 5   | RCol 6    |
-| --------- | --------- | ------ | -------- | ------ | --------- | ------- | ------ | --------- | ------- | -------- | --------- |
-| &kp TAB   | &kp Q     | &kp W  | &kp E    | &kp R  | &kp T     | &kp Y   | &kp U  | &kp I     | &kp O   | &kp P    | &kp BSPC  |
-| &kp LCTRL | &mt F14 A | &kp S  | &kp D    | &kp F  | &kp G     | &kp H   | &kp J  | &kp K     | &kp L   | &kp SEMI | &kp SQT   |
-| &kp LSHFT | &kp Z     | &kp X  | &kp C    | &kp V  | &kp B     | &kp N   | &kp M  | &kp COMMA | &kp DOT | &kp FSLH | &kp RSHFT |
-| —         | —         | —      | &kp LGUI | &mo 1  | &kp SPACE | &kp RET | &mo 2  | &kp RALT  | —       | —        | —         |
+| LCol 1        | LCol 2    | LCol 3  | LCol 4   | LCol 5     | LCol 6     | RCol 1     | RCol 2     | RCol 3    | RCol 4  | RCol 5       | RCol 6        |
+| ------------- | --------- | ------- | -------- | ---------- | ---------- | ---------- | ---------- | --------- | ------- | ------------ | ------------- |
+| &kp TAB       | &kp Q     | &kp W   | &kp E    | &kp R      | &kp T      | &kp Y      | &kp U      | &kp I     | &kp O   | &kp P        | &kp BSPC      |
+| &mt LCTRL ESC | &mt F14 A | &lt 2 S | &lt 4 D  | &mt LGUI F | &mt LALT G | &mt RALT H | &mt RGUI J | &lt 4 K   | &lt 2 L | &mt F13 SEMI | &mt RCTRL SQT |
+| &kp LSHFT     | &kp Z     | &kp X   | &kp C    | &kp V      | &kp B      | &kp N      | &kp M      | &kp COMMA | &kp DOT | &kp FSLH     | &kp RSHFT     |
+| —             | —         | —       | &kp LGUI | &mo 1      | &kp SPACE  | &kp RET    | &mo 2      | &kp RALT  | —       | —            | —             |
 
 <!--endlayer0-->
 
@@ -61,7 +61,16 @@
 
 <!--endlayer3-->
 
-#### Layer 2
+#### Layer 4: numeric extra
+
+| LCol 1    | LCol 2          | LCol 3          | LCol 4        | LCol 5    | LCol 6    | RCol 1    | RCol 2 | RCol 3 | RCol 4 | RCol 5    | RCol 6   |
+| --------- | --------------- | --------------- | ------------- | --------- | --------- | --------- | ------ | ------ | ------ | --------- | -------- |
+| &kp TAB   | &kp LS(LA(F18)) | &kp LA(N5)      | &kp HASH      | &kp DLLR  | &kp PRCNT | &kp N0    | &kp N7 | &kp N8 | &kp N9 | &kp N0    | &KP BSPC |
+| &kp LCTRL | &kp LPAR        | &kp RPAR        | &kp LA(MINUS) | &kp UNDER | &kp STAR  | &kp MINUS | &kp N4 | &kp N5 | &kp N6 | &kp SEMI  | &kp SQT  |
+| &kp LSHFT | &kp LS(LA(F17)) | &kp LS(LA(F19)) | &kp EQUAL     | &kp COMMA | &kp DOT   | &kp PLUS  | &kp N1 | &kp N2 | &kp N3 | &kp SLASH | &kp BSLH |
+| —         | —               | —               | &trans        | &trans    | &trans    | &trans    | &trans | &trans | —      | —         | —        |
+
+<!--endlayer4-->
 
 ```python {cognum=1}
 from tadhg_stdutils import Piper as P, lconcat, lmap, splitgetfirst, splitgetlast, load_text, mdtabletodictfromfile
@@ -114,6 +123,7 @@ build_layer("#### Layer 0", "<!--endlayer0-->", "default_layer")
 build_layer("#### Layer 1: basic numeric", "<!--endlayer1-->", "basic_numeric_layer_1")
 build_layer("#### Layer 2: symbols", "<!--endlayer2-->", "symbol_layer_2")
 build_layer("#### Layer 3: control", "<!--endlayer3-->", "control_layer_3")
+build_layer("#### Layer 4: numeric extra", "<!--endlayer4-->", "numeric_extra_layer_3")
 cog.outl("```")
 ```
 
@@ -138,19 +148,19 @@ cog.outl("```")
 
 <!--cog1start-->
 ```c {filename=config/corne.keymap}
-// | LCol 1    | LCol 2    | LCol 3 | LCol 4   | LCol 5 | LCol 6    | RCol 1  | RCol 2 | RCol 3    | RCol 4  | RCol 5   | RCol 6    |
-// | --------- | --------- | ------ | -------- | ------ | --------- | ------- | ------ | --------- | ------- | -------- | --------- |
-// | &kp TAB   | &kp Q     | &kp W  | &kp E    | &kp R  | &kp T     | &kp Y   | &kp U  | &kp I     | &kp O   | &kp P    | &kp BSPC  |
-// | &kp LCTRL | &mt F14 A | &kp S  | &kp D    | &kp F  | &kp G     | &kp H   | &kp J  | &kp K     | &kp L   | &kp SEMI | &kp SQT   |
-// | &kp LSHFT | &kp Z     | &kp X  | &kp C    | &kp V  | &kp B     | &kp N   | &kp M  | &kp COMMA | &kp DOT | &kp FSLH | &kp RSHFT |
-// | —         | —         | —      | &kp LGUI | &mo 1  | &kp SPACE | &kp RET | &mo 2  | &kp RALT  | —       | —        | —         |
+// | LCol 1        | LCol 2    | LCol 3  | LCol 4   | LCol 5     | LCol 6     | RCol 1     | RCol 2     | RCol 3    | RCol 4  | RCol 5       | RCol 6        |
+// | ------------- | --------- | ------- | -------- | ---------- | ---------- | ---------- | ---------- | --------- | ------- | ------------ | ------------- |
+// | &kp TAB       | &kp Q     | &kp W   | &kp E    | &kp R      | &kp T      | &kp Y      | &kp U      | &kp I     | &kp O   | &kp P        | &kp BSPC      |
+// | &mt LCTRL ESC | &mt F14 A | &lt 2 S | &lt 4 D  | &mt LGUI F | &mt LALT G | &mt RALT H | &mt RGUI J | &lt 4 K   | &lt 2 L | &mt F13 SEMI | &mt RCTRL SQT |
+// | &kp LSHFT     | &kp Z     | &kp X   | &kp C    | &kp V      | &kp B      | &kp N      | &kp M      | &kp COMMA | &kp DOT | &kp FSLH     | &kp RSHFT     |
+// | —             | —         | —       | &kp LGUI | &mo 1      | &kp SPACE  | &kp RET    | &mo 2      | &kp RALT  | —       | —            | —             |
 
 default_layer {
 bindings = <
-&kp TAB   &kp Q     &kp W     &kp E     &kp R     &kp T          &kp Y     &kp U     &kp I     &kp O     &kp P     &kp BSPC  
-&kp LCTRL &mt F14 A &kp S     &kp D     &kp F     &kp G          &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT   
-&kp LSHFT &kp Z     &kp X     &kp C     &kp V     &kp B          &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT 
-      &kp LGUI  &mo 1     &kp SPACE                                    &kp RET   &mo 2     &kp RALT        
+&kp TAB       &kp Q         &kp W         &kp E         &kp R         &kp T              &kp Y         &kp U         &kp I         &kp O         &kp P         &kp BSPC      
+&mt LCTRL ESC &mt F14 A     &lt 2 S       &lt 4 D       &mt LGUI F    &mt LALT G         &mt RALT H    &mt RGUI J    &lt 4 K       &lt 2 L       &mt F13 SEMI  &mt RCTRL SQT 
+&kp LSHFT     &kp Z         &kp X         &kp C         &kp V         &kp B              &kp N         &kp M         &kp COMMA     &kp DOT       &kp FSLH      &kp RSHFT     
+      &kp LGUI      &mo 1         &kp SPACE                                                    &kp RET       &mo 2         &kp RALT            
 >;
 };
 
@@ -199,6 +209,22 @@ bindings = <
 &none       &none       &none       &none       &none       &none            &none       &none       &none       &none       &none       &none       
 &none       &none       &none       &none       &none       &none            &none       &none       &none       &none       &none       &none       
       &trans      &trans      &trans                                               &trans      &trans      &trans            
+>;
+};
+
+// | LCol 1    | LCol 2          | LCol 3          | LCol 4        | LCol 5    | LCol 6    | RCol 1    | RCol 2 | RCol 3 | RCol 4 | RCol 5    | RCol 6   |
+// | --------- | --------------- | --------------- | ------------- | --------- | --------- | --------- | ------ | ------ | ------ | --------- | -------- |
+// | &kp TAB   | &kp LS(LA(F18)) | &kp LA(N5)      | &kp HASH      | &kp DLLR  | &kp PRCNT | &kp N0    | &kp N7 | &kp N8 | &kp N9 | &kp N0    | &KP BSPC |
+// | &kp LCTRL | &kp LPAR        | &kp RPAR        | &kp LA(MINUS) | &kp UNDER | &kp STAR  | &kp MINUS | &kp N4 | &kp N5 | &kp N6 | &kp SEMI  | &kp SQT  |
+// | &kp LSHFT | &kp LS(LA(F17)) | &kp LS(LA(F19)) | &kp EQUAL     | &kp COMMA | &kp DOT   | &kp PLUS  | &kp N1 | &kp N2 | &kp N3 | &kp SLASH | &kp BSLH |
+// | —         | —               | —               | &trans        | &trans    | &trans    | &trans    | &trans | &trans | —      | —         | —        |
+
+numeric_extra_layer_3 {
+bindings = <
+&kp TAB         &kp LS(LA(F18)) &kp LA(N5)      &kp HASH        &kp DLLR        &kp PRCNT            &kp N0          &kp N7          &kp N8          &kp N9          &kp N0          &KP BSPC        
+&kp LCTRL       &kp LPAR        &kp RPAR        &kp LA(MINUS)   &kp UNDER       &kp STAR             &kp MINUS       &kp N4          &kp N5          &kp N6          &kp SEMI        &kp SQT         
+&kp LSHFT       &kp LS(LA(F17)) &kp LS(LA(F19)) &kp EQUAL       &kp COMMA       &kp DOT              &kp PLUS        &kp N1          &kp N2          &kp N3          &kp SLASH       &kp BSLH        
+      &trans          &trans          &trans                                                               &trans          &trans          &trans                
 >;
 };
 
