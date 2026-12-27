@@ -65,7 +65,7 @@
 
 | LCol 1    | LCol 2          | LCol 3          | LCol 4        | LCol 5    | LCol 6    | RCol 1    | RCol 2 | RCol 3 | RCol 4 | RCol 5    | RCol 6   |
 | --------- | --------------- | --------------- | ------------- | --------- | --------- | --------- | ------ | ------ | ------ | --------- | -------- |
-| &kp TAB   | &kp LS(LA(F18)) | &kp LA(N5)      | &kp HASH      | &kp DLLR  | &kp PRCNT | &kp N0    | &kp N7 | &kp N8 | &kp N9 | &kp N0    | &KP BSPC |
+| &kp TAB   | &kp LS(LA(F18)) | &kp LA(N5)      | &kp HASH      | &kp DLLR  | &kp PRCNT | &kp N0    | &kp N7 | &kp N8 | &kp N9 | &kp N0    | &kp BSPC |
 | &kp LCTRL | &kp LPAR        | &kp RPAR        | &kp LA(MINUS) | &kp UNDER | &kp STAR  | &kp MINUS | &kp N4 | &kp N5 | &kp N6 | &kp SEMI  | &kp SQT  |
 | &kp LSHFT | &kp LS(LA(F17)) | &kp LS(LA(F19)) | &kp EQUAL     | &kp COMMA | &kp DOT   | &kp PLUS  | &kp N1 | &kp N2 | &kp N3 | &kp SLASH | &kp BSLH |
 | —         | —               | —               | &trans        | &trans    | &trans    | &trans    | &trans | &trans | —      | —         | —        |
@@ -214,14 +214,14 @@ bindings = <
 
 // | LCol 1    | LCol 2          | LCol 3          | LCol 4        | LCol 5    | LCol 6    | RCol 1    | RCol 2 | RCol 3 | RCol 4 | RCol 5    | RCol 6   |
 // | --------- | --------------- | --------------- | ------------- | --------- | --------- | --------- | ------ | ------ | ------ | --------- | -------- |
-// | &kp TAB   | &kp LS(LA(F18)) | &kp LA(N5)      | &kp HASH      | &kp DLLR  | &kp PRCNT | &kp N0    | &kp N7 | &kp N8 | &kp N9 | &kp N0    | &KP BSPC |
+// | &kp TAB   | &kp LS(LA(F18)) | &kp LA(N5)      | &kp HASH      | &kp DLLR  | &kp PRCNT | &kp N0    | &kp N7 | &kp N8 | &kp N9 | &kp N0    | &kp BSPC |
 // | &kp LCTRL | &kp LPAR        | &kp RPAR        | &kp LA(MINUS) | &kp UNDER | &kp STAR  | &kp MINUS | &kp N4 | &kp N5 | &kp N6 | &kp SEMI  | &kp SQT  |
 // | &kp LSHFT | &kp LS(LA(F17)) | &kp LS(LA(F19)) | &kp EQUAL     | &kp COMMA | &kp DOT   | &kp PLUS  | &kp N1 | &kp N2 | &kp N3 | &kp SLASH | &kp BSLH |
 // | —         | —               | —               | &trans        | &trans    | &trans    | &trans    | &trans | &trans | —      | —         | —        |
 
 numeric_extra_layer_3 {
 bindings = <
-&kp TAB         &kp LS(LA(F18)) &kp LA(N5)      &kp HASH        &kp DLLR        &kp PRCNT            &kp N0          &kp N7          &kp N8          &kp N9          &kp N0          &KP BSPC        
+&kp TAB         &kp LS(LA(F18)) &kp LA(N5)      &kp HASH        &kp DLLR        &kp PRCNT            &kp N0          &kp N7          &kp N8          &kp N9          &kp N0          &kp BSPC        
 &kp LCTRL       &kp LPAR        &kp RPAR        &kp LA(MINUS)   &kp UNDER       &kp STAR             &kp MINUS       &kp N4          &kp N5          &kp N6          &kp SEMI        &kp SQT         
 &kp LSHFT       &kp LS(LA(F17)) &kp LS(LA(F19)) &kp EQUAL       &kp COMMA       &kp DOT              &kp PLUS        &kp N1          &kp N2          &kp N3          &kp SLASH       &kp BSLH        
       &trans          &trans          &trans                                                               &trans          &trans          &trans                
