@@ -111,7 +111,7 @@ def build_layer(header, ending, label):
 
 cog.outl("```c {filename=config/corne.keymap}")
 build_layer("#### Layer 0", "<!--endlayer0-->", "default_layer")
-#build_layer("#### Layer 1: basic numeric", "<!--endlayer1-->", "basic_numeric_layer_1")
+build_layer("#### Layer 1: basic numeric", "<!--endlayer1-->", "basic_numeric_layer_1")
 #build_layer("#### Layer 2: symbols", "<!--endlayer2-->", "symbol_layer_2")
 #build_layer("#### Layer 3: control", "<!--endlayer3-->", "control_layer_3")
 cog.outl("```")
@@ -151,6 +151,22 @@ bindings = <
 &kp LCTRL &kp A     &kp S     &kp D     &kp F     &kp G          &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT   
 &kp LSHFT &kp Z     &kp X     &kp C     &kp V     &kp B          &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT 
       &kp LGUI  &mo 1     &kp SPACE                                    &kp RET   &mo 2     &kp RALT        
+>;
+};
+
+// | LCol 1          | LCol 2    | LCol 3   | LCol 4   | LCol 5    | LCol 6    | RCol 1    | RCol 2 | RCol 3   | RCol 4 | RCol 5       | RCol 6    |
+// | --------------- | --------- | -------- | -------- | --------- | --------- | --------- | ------ | -------- | ------ | ------------ | --------- |
+// | &kp LGUI(GRAVE) | &kp N1    | &kp N2   | &kp N3   | &kp N4    | &kp N5    | &kp N6    | &kp N7 | &kp N8   | &kp N9 | &kp N0       | &kp BSPC  |
+// | &kp LCTRL       | &kp LEFT  | &kp DOWN | &kp UP   | &kp RIGHT | &kp PG_UP | &kp MINUS | &kp N4 | &kp N5   | &kp N6 | &kp ASTERISK | &kp EQUAL |
+// | &kp LSHFT       | &trans    | &trans   | &kp HOME | &kp END   | &kp PG_DN | &kp PLUS  | &kp N1 | &kp N2   | &kp N3 | &kp SLASH    | &kp BLSH  |
+// | —               | —         | —        | &kp LGUI | &trans    | &kp SPACE | &kp RET   | &mo 3  | &kp RALT | —      | —            | —         |
+
+basic_numeric_layer_1 {
+bindings = <
+&kp LGUI(GRAVE) &kp N1          &kp N2          &kp N3          &kp N4          &kp N5               &kp N6          &kp N7          &kp N8          &kp N9          &kp N0          &kp BSPC        
+&kp LCTRL       &kp LEFT        &kp DOWN        &kp UP          &kp RIGHT       &kp PG_UP            &kp MINUS       &kp N4          &kp N5          &kp N6          &kp ASTERISK    &kp EQUAL       
+&kp LSHFT       &trans          &trans          &kp HOME        &kp END         &kp PG_DN            &kp PLUS        &kp N1          &kp N2          &kp N3          &kp SLASH       &kp BLSH        
+      &kp LGUI        &trans          &kp SPACE                                                            &kp RET         &mo 3           &kp RALT              
 >;
 };
 
