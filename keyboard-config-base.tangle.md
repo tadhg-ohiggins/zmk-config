@@ -140,6 +140,8 @@ cog.outl("```")
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/bt.h>
+#include "includes/settings.dtsi"
 
 / {
         keymap {
@@ -272,6 +274,21 @@ bindings = <
 
 ```c {filename=config/corne.keymap}
         };
+};
+```
+
+### ZMK Settings
+
+```c {filename=config/includes/settings.dtsi}
+&mt {
+  flavor = "balanced";
+  tapping-term-ms = <200>;
+};
+
+&lt {  // layer-tap config
+  flavor = "balanced";
+  tapping-term-ms = <200>;
+  quick-tap-ms = <175>;
 };
 ```
 
