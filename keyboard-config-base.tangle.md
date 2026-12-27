@@ -281,12 +281,12 @@ bindings = <
 
 ```c {filename=config/includes/settings.dtsi}
 &mt {
-  flavor = "balanced";
+  flavor = "tap-preferred";
   tapping-term-ms = <200>;
 };
 
 &lt {  // layer-tap config
-  flavor = "balanced";
+  flavor = "tap-preferred";
   tapping-term-ms = <200>;
   quick-tap-ms = <175>;
 };
