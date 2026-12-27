@@ -30,12 +30,12 @@
 
 #### Layer 1: basic numeric
 
-| LCol 1        | LCol 2   | LCol 3   | LCol 4   | LCol 5    | LCol 6    | RCol 1    | RCol 2 | RCol 3 | RCol 4 | RCol 5       | RCol 6    |
-| ------------- | -------- | -------- | -------- | --------- | --------- | --------- | ------ | ------ | ------ | ------------ | --------- |
-| &kp LG(GRAVE) | &kp N1   | &kp N2   | &kp N3   | &kp N4    | &kp N5    | &kp N6    | &kp N7 | &kp N8 | &kp N9 | &kp N0       | &kp BSPC  |
-| &kp LCTRL     | &kp LEFT | &kp DOWN | &kp UP   | &kp RIGHT | &kp PG_UP | &kp MINUS | &kp N4 | &kp N5 | &kp N6 | &kp ASTERISK | &kp EQUAL |
-| &kp LSHFT     | &trans   | &trans   | &kp HOME | &kp END   | &kp PG_DN | &kp PLUS  | &kp N1 | &kp N2 | &kp N3 | &kp SLASH    | &kp BLSH  |
-| —             | —        | —        | &trans   | &trans    | &trans    | &trans    | &trans | &trans | —      | —            | —         |
+| LCol 1        | LCol 2   | LCol 3   | LCol 4   | LCol 5    | LCol 6    | RCol 1    | RCol 2 | RCol 3   | RCol 4 | RCol 5       | RCol 6    |
+| ------------- | -------- | -------- | -------- | --------- | --------- | --------- | ------ | -------- | ------ | ------------ | --------- |
+| &kp LG(GRAVE) | &kp N1   | &kp N2   | &kp N3   | &kp N4    | &kp N5    | &kp N6    | &kp N7 | &kp N8   | &kp N9 | &kp N0       | &kp BSPC  |
+| &kp LCTRL     | &kp LEFT | &kp DOWN | &kp UP   | &kp RIGHT | &kp PG_UP | &kp MINUS | &kp N4 | &kp N5   | &kp N6 | &kp ASTERISK | &kp EQUAL |
+| &kp LSHFT     | &trans   | &trans   | &kp HOME | &kp END   | &kp PG_DN | &kp PLUS  | &kp N1 | &kp N2   | &kp N3 | &kp SLASH    | &kp BSLH  |
+| —             | —        | —        | &kp LGUI | &trans    | &kp SPACE | &kp RET   | &mo 3  | &kp RALT | —      | —            | —         |
 
 <!--endlayer1-->
 
@@ -44,7 +44,7 @@
 LCol 1|LCol 2|LCol 3|LCol 4|LCol 5|LCol 6|RCol 1|RCol 2|RCol 3|RCol 4|RCol 5|RCol 6
 &kp LGUI(GRAVE)|&kp N1|&kp N2|&kp N3|&kp N4|&kp N5|&kp N6|&kp N7|&kp N8|&kp N9|&kp N0|&kp BSPC
 &kp LCTRL|&kp LEFT|&kp DOWN|&kp UP|&kp RIGHT|&kp PG_UP|&kp MINUS|&kp N4|&kp N5|&kp N6|&kp ASTERISK|&kp EQUAL
-&kp LSHFT|&trans|&trans|&kp HOME|&kp END|&kp PG_DN|&kp PLUS|&kp N1|&kp N2|&kp N3|&kp SLASH|&kp BLSH
+&kp LSHFT|&trans|&trans|&kp HOME|&kp END|&kp PG_DN|&kp PLUS|&kp N1|&kp N2|&kp N3|&kp SLASH|&kp BSLH
 —|—|—|&kp LGUI|&trans|&kp SPACE|&kp RET|&mo 3|&kp RALT|—|—|—
 
 
@@ -54,7 +54,7 @@ LCol 1|LCol 2|LCol 3|LCol 4|LCol 5|LCol 6|RCol 1|RCol 2|RCol 3|RCol 4|RCol 5|RCo
 | --------- | ------------ | ---------------- | -------- | -------- | ---------- | --------- | --------- | ------------ | ------------- | ----------------- | -------- |
 | &kp TAB   | &kp EXCL     | &kp AT           | &kp HASH | &kp DLLR | &kp PRCNT  | &kp CARET | &kp AMPS  | &kp STAR     | &kp PLUS      | &kp TILDE         | &kp DEL  |
 | &kp LCTRL | &kp LA(LBKT) | &kp LS(LA(LBKT)) | &kp LPAR | &kp RPAR | &kp GRAVE  | &kp MINUS | &kp UNDER | &kp EQUAL    | &kp LA(MINUS) | &kp LS(LA(MINUS)) | &kp SQT  |
-| &kp LSHFT | &kp LBKT     | &kp RBKT         | &kp LBRC | &kp RBRC | &kp LA(N8) | &kp BLSH  | &kp PIPE  | &kp LA(SEMI) | &kp LA(BLSH)  | &kp LS(LA(BLSH))  | &kp BLSH |
+| &kp LSHFT | &kp LBKT     | &kp RBKT         | &kp LBRC | &kp RBRC | &kp LA(N8) | &kp BSLH  | &kp PIPE  | &kp LA(SEMI) | &kp LA(BSLH)  | &kp LS(LA(BSLH))  | &kp BSLH |
 | —         | —            | —                | &kp LGUI | &trans   | &kp SPACE  | &kp RET   | &mo 3     | &kp RALT     | —             | —                 | —        |
 
 <!--endlayer2-->
@@ -121,8 +121,8 @@ def build_layer(header, ending, label):
 cog.outl("```c {filename=config/corne.keymap}")
 build_layer("#### Layer 0", "<!--endlayer0-->", "default_layer")
 build_layer("#### Layer 1: basic numeric", "<!--endlayer1-->", "basic_numeric_layer_1")
-#build_layer("#### Layer 2: symbols", "<!--endlayer2-->", "symbol_layer_2")
-#build_layer("#### Layer 3: control", "<!--endlayer3-->", "control_layer_3")
+build_layer("#### Layer 2: symbols", "<!--endlayer2-->", "symbol_layer_2")
+build_layer("#### Layer 3: control", "<!--endlayer3-->", "control_layer_3")
 cog.outl("```")
 ```
 
@@ -163,19 +163,51 @@ bindings = <
 >;
 };
 
-// | LCol 1        | LCol 2   | LCol 3   | LCol 4   | LCol 5    | LCol 6    | RCol 1    | RCol 2 | RCol 3 | RCol 4 | RCol 5       | RCol 6    |
-// | ------------- | -------- | -------- | -------- | --------- | --------- | --------- | ------ | ------ | ------ | ------------ | --------- |
-// | &kp LG(GRAVE) | &kp N1   | &kp N2   | &kp N3   | &kp N4    | &kp N5    | &kp N6    | &kp N7 | &kp N8 | &kp N9 | &kp N0       | &kp BSPC  |
-// | &kp LCTRL     | &kp LEFT | &kp DOWN | &kp UP   | &kp RIGHT | &kp PG_UP | &kp MINUS | &kp N4 | &kp N5 | &kp N6 | &kp ASTERISK | &kp EQUAL |
-// | &kp LSHFT     | &trans   | &trans   | &kp HOME | &kp END   | &kp PG_DN | &kp PLUS  | &kp N1 | &kp N2 | &kp N3 | &kp SLASH    | &kp BLSH  |
-// | —             | —        | —        | &trans   | &trans    | &trans    | &trans    | &trans | &trans | —      | —            | —         |
+// | LCol 1        | LCol 2   | LCol 3   | LCol 4   | LCol 5    | LCol 6    | RCol 1    | RCol 2 | RCol 3   | RCol 4 | RCol 5       | RCol 6    |
+// | ------------- | -------- | -------- | -------- | --------- | --------- | --------- | ------ | -------- | ------ | ------------ | --------- |
+// | &kp LG(GRAVE) | &kp N1   | &kp N2   | &kp N3   | &kp N4    | &kp N5    | &kp N6    | &kp N7 | &kp N8   | &kp N9 | &kp N0       | &kp BSPC  |
+// | &kp LCTRL     | &kp LEFT | &kp DOWN | &kp UP   | &kp RIGHT | &kp PG_UP | &kp MINUS | &kp N4 | &kp N5   | &kp N6 | &kp ASTERISK | &kp EQUAL |
+// | &kp LSHFT     | &trans   | &trans   | &kp HOME | &kp END   | &kp PG_DN | &kp PLUS  | &kp N1 | &kp N2   | &kp N3 | &kp SLASH    | &kp BSLH  |
+// | —             | —        | —        | &kp LGUI | &trans    | &kp SPACE | &kp RET   | &mo 3  | &kp RALT | —      | —            | —         |
 
 basic_numeric_layer_1 {
 bindings = <
 &kp LG(GRAVE) &kp N1        &kp N2        &kp N3        &kp N4        &kp N5             &kp N6        &kp N7        &kp N8        &kp N9        &kp N0        &kp BSPC      
 &kp LCTRL     &kp LEFT      &kp DOWN      &kp UP        &kp RIGHT     &kp PG_UP          &kp MINUS     &kp N4        &kp N5        &kp N6        &kp ASTERISK  &kp EQUAL     
-&kp LSHFT     &trans        &trans        &kp HOME      &kp END       &kp PG_DN          &kp PLUS      &kp N1        &kp N2        &kp N3        &kp SLASH     &kp BLSH      
-      &trans        &trans        &trans                                                       &trans        &trans        &trans              
+&kp LSHFT     &trans        &trans        &kp HOME      &kp END       &kp PG_DN          &kp PLUS      &kp N1        &kp N2        &kp N3        &kp SLASH     &kp BSLH      
+      &kp LGUI      &trans        &kp SPACE                                                    &kp RET       &mo 3         &kp RALT            
+>;
+};
+
+// | LCol 1    | LCol 2       | LCol 3           | LCol 4   | LCol 5   | LCol 6     | RCol 1    | RCol 2    | RCol 3       | RCol 4        | RCol 5            | RCol 6   |
+// | --------- | ------------ | ---------------- | -------- | -------- | ---------- | --------- | --------- | ------------ | ------------- | ----------------- | -------- |
+// | &kp TAB   | &kp EXCL     | &kp AT           | &kp HASH | &kp DLLR | &kp PRCNT  | &kp CARET | &kp AMPS  | &kp STAR     | &kp PLUS      | &kp TILDE         | &kp DEL  |
+// | &kp LCTRL | &kp LA(LBKT) | &kp LS(LA(LBKT)) | &kp LPAR | &kp RPAR | &kp GRAVE  | &kp MINUS | &kp UNDER | &kp EQUAL    | &kp LA(MINUS) | &kp LS(LA(MINUS)) | &kp SQT  |
+// | &kp LSHFT | &kp LBKT     | &kp RBKT         | &kp LBRC | &kp RBRC | &kp LA(N8) | &kp BSLH  | &kp PIPE  | &kp LA(SEMI) | &kp LA(BSLH)  | &kp LS(LA(BSLH))  | &kp BSLH |
+// | —         | —            | —                | &kp LGUI | &trans   | &kp SPACE  | &kp RET   | &mo 3     | &kp RALT     | —             | —                 | —        |
+
+symbol_layer_2 {
+bindings = <
+&kp TAB           &kp EXCL          &kp AT            &kp HASH          &kp DLLR          &kp PRCNT              &kp CARET         &kp AMPS          &kp STAR          &kp PLUS          &kp TILDE         &kp DEL           
+&kp LCTRL         &kp LA(LBKT)      &kp LS(LA(LBKT))  &kp LPAR          &kp RPAR          &kp GRAVE              &kp MINUS         &kp UNDER         &kp EQUAL         &kp LA(MINUS)     &kp LS(LA(MINUS)) &kp SQT           
+&kp LSHFT         &kp LBKT          &kp RBKT          &kp LBRC          &kp RBRC          &kp LA(N8)             &kp BSLH          &kp PIPE          &kp LA(SEMI)      &kp LA(BSLH)      &kp LS(LA(BSLH))  &kp BSLH          
+      &kp LGUI          &trans            &kp SPACE                                                                    &kp RET           &mo 3             &kp RALT                
+>;
+};
+
+// | LCol 1      | LCol 2 | LCol 3 | LCol 4 | LCol 5 | LCol 6 | RCol 1 | RCol 2 | RCol 3 | RCol 4 | RCol 5 | RCol 6     |
+// | ----------- | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ---------- |
+// | &bootloader | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &sys_reset |
+// | &none       | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none      |
+// | &none       | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none  | &none      |
+// | —           | —      | —      | &trans | &trans | &trans | &trans | &trans | &trans | —      | —      | —          |
+
+control_layer_3 {
+bindings = <
+&bootloader &none       &none       &none       &none       &none            &none       &none       &none       &none       &none       &sys_reset  
+&none       &none       &none       &none       &none       &none            &none       &none       &none       &none       &none       &none       
+&none       &none       &none       &none       &none       &none            &none       &none       &none       &none       &none       &none       
+      &trans      &trans      &trans                                               &trans      &trans      &trans            
 >;
 };
 
